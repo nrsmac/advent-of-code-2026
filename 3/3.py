@@ -16,22 +16,22 @@ def main():
     with open('./input.txt') as f:
         grid = f.read().splitlines()
     grid = test_square.splitlines()
-    prev_x = None
     for y, line in enumerate(grid):
-        for x, current in enumerate(line):
-            if current == ".": continue
-            if prev_x == None:
-                prev_x = x
-                continue
-            dist = x - prev_x
-            print(x, y, dist)
-            # Make sure we're not too far down
-            if dist + y < len(grid):
-                # Check for two lower corners
-                # (current, y+dist) and (prev, y+dist)
-                if grid[y+dist][x] == '#' and grid[y+dist][prev_x]== '#':
-                    squares += 1
-            prev_x = x
+        for x_1, val_1 in enumerate(line):
+            if val_1 == ".": continue
+
+            # create 2nd pointer and iterate through remainder of list
+            for i, val_2 in enumerate(line[x_1+1:])
+                if val_2 == ".": continue
+                x_2 = i+x_1
+                dist = x_2 = x_1
+                print(f"{y=}:{x_1=},{x_2}")
+                # Make sure we're not too far down
+                if dist + y < len(grid):
+                    # Check for two lower corners
+                    # (current, y+dist) and (prev, y+dist)
+                    if grid[y+dist][x] == '#' and grid[y+dist][prev_x]== '#':
+                        squares += 1
     print(squares)
 
 
